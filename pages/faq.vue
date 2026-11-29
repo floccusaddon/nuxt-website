@@ -83,7 +83,9 @@ Alternatively you can install the floccus browser extension in your mobile brows
         },
         {
           question: 'When will floccus be available for Firefox on Android?',
-          answer: `Firefox for Android is making strides to support more addons. Floccus requires specific bookmarks APIs, however, which have not been implemented in Firefox for Android yet. So, we still wait, but the waiting won't be long. In the meantime you may want to check out the WebLibre Browser project which is building an Android browser based on Gecko.`,
+          answer: `Floccus is not supported in Firefox for Android yet. Floccus requires specific bookmarks APIs, which have not been implemented in Firefox for Android so far. Once they are available, floccus will support it.
+
+In the meantime you can use the [floccus Android app](/download), or the WebLibre browser, an Android browser based on Gecko that supports floccus.`,
         },
         {
           question:
@@ -125,7 +127,7 @@ Alternatively you can install the floccus browser extension in your mobile brows
         {
           question: 'Does floccus track usage data at all?',
           answer:
-            "No. By default floccus does not track you in any way. The only network traffic initiated by floccus is syncing your bookmarks to the server of your choosing. That's it.",
+            "No. Floccus does not collect any usage data and contains no analytics. The only network traffic initiated by floccus is syncing your bookmarks to the server of your choosing. That's it.\n\nIf you sync with Nextcloud Bookmarks, you can opt in to sending statistics about which of your bookmarks you click to your own Nextcloud server, so the Bookmarks app can sort by them. This is off unless you enable it, and the data only goes to your Nextcloud.",
         },
         {
           question: 'How does floccus treat my cloud credentials?',
@@ -163,7 +165,7 @@ If you are missing some toplevel folders on a browser, try setting a different l
             "Floccus suddenly shows status as 'Scheduled' and tells me to wait without doing anything. What can I do?",
           answer: `Floccus employs a locking mechanism to avoid manipulating data on the server from two browsers at the same time. Sometimes, when closing a browser while floccus is syncing, this lock is not removed. On the next browser start floccus will then wait for the lock to be released and will tell you to wait while it's doing nothing.
 
-If the lock isn't released, floccus should override it after 15 minutes (when syncing via WebDAV, Google Drive, Dropbox or Git) and finally start syncing again. If this doesn't happen for you, please have a look at the issues section on the floccus github repository and perhaps file a new issue there.`,
+If the lock isn't released, floccus should override it after 15 minutes (when syncing via WebDAV, S3, Google Drive, Dropbox or Git) and finally start syncing again. If this doesn't happen for you, please have a look at the issues section on the floccus github repository and perhaps file a new issue there.`,
         },
         {
           question:
@@ -183,17 +185,25 @@ If the lock isn't released, floccus should override it after 15 minutes (when sy
         {
           question:
             'I am receiving a 401 HTTP error when trying to set up Floccus with Git.  What can I do?',
-          answer: `Try setting up a device token and using that instead of your personal password. The steps for this can vary depending on the service you are using, but you can find more information here: https://github.com/floccusaddon/floccus/discussions/1655`,
+          answer: `Most Git hosting providers don't accept your account password for Git over HTTPS, especially if you have two-factor authentication enabled. Create a personal access token with read and write access to the repository contents and enter it in floccus instead of your password. The steps vary depending on the service you are using; [this discussion on GitHub](https://github.com/floccusaddon/floccus/discussions/1655) has instructions for common providers.`,
         },
         {
           question:
             "I'm seeing 'E034: Remote bookmarks file is unreadable.' errors. What can I do?",
-          answer: `This error can happen e.g. after you have shutdown your computer while floccus was running. Sometimes that leads to only parts of the bookmarks file getting uploaded, which floccus notices and stops the sync. You can remedy this situation by deleting the file on the server and triggering a sync with floccus, ideally on the device that you last made changes on. Floccus will then re-upload the whole file.`,
+          answer: `Floccus could not read the bookmarks file on the server. The most common causes are:
+
+- The file on the server is encrypted, but no passphrase is set in this profile. Set the same passphrase that you use on your other devices.
+- The file format set in this profile (XBEL or HTML) does not match the format of the file on the server. Use the same format on all devices.
+- The file is incomplete, e.g. because you shut down your computer while floccus was uploading it.
+
+If the profile settings are correct and the file is incomplete, you can delete the file on the server and trigger a sync with floccus, ideally on the device that you last made changes on. Floccus will then re-upload the whole file. Make sure you have a backup of your bookmarks before you do this.`,
         },
         {
           question:
             "I'm seeing 'E030: Failed to decrypt bookmarks file.' errors. What can I do?",
-          answer: `This error can happen e.g. after you have shutdown your computer while floccus was running. Sometimes that leads to only parts of the bookmarks file getting uploaded, which floccus notices and stops the sync. You can remedy this situation by deleting the file on the server and triggering a sync with floccus, ideally on the device that you last made changes on. Floccus will then re-upload the whole file.`,
+          answer: `Floccus could not decrypt the bookmarks file on the server. Most often this means that the passphrase set in this profile is different from the one used on your other devices. Make sure all devices use exactly the same passphrase.
+
+The file may also be incomplete, e.g. because you shut down your computer while floccus was uploading it. If you are sure the passphrase is correct, you can delete the file on the server and trigger a sync with floccus, ideally on the device that you last made changes on. Floccus will then re-upload the whole file. Make sure you have a backup of your bookmarks before you do this.`,
         },
         {
           question: "Can I use floccus on Kagi's Orion browser?",
