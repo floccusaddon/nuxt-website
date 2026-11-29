@@ -30,7 +30,7 @@ Floccus can store your bookmarks in a file in an S3 bucket. This works with Amaz
 11. Finally, you can choose which bookmarks folder to sync to that file. Click on the folder icon to select a folder in your bookmarks. You will need to pick a folder before you can continue, and it’s a good idea to choose a dedicated folder to avoid syncing something that you don’t want synced.
 12. Make sure to disable your native browser bookmark sync service, because it is likely incompatible with floccus. (This can cause frequent duplication of bookmarks.)
 
-On your other devices, set up a profile with the same endpoint, region, bucket, bookmarks file and passphrase.
+**Next:** [Set up floccus on your other browsers and devices](/guides#second-device) with the same endpoint, region, bucket, bookmarks file and passphrase.
 
 While syncing, floccus creates a lock file next to your bookmarks file (e.g. `bookmarks.xbel.lock`) to prevent two devices from syncing at the same time. It's deleted again when the sync is finished. Make sure that no lifecycle rules delete or archive your bookmarks file, and don't enable object lock for the bucket, as floccus needs to be able to overwrite and delete its files.
 

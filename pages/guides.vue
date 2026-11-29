@@ -57,6 +57,7 @@ import overview from '~/guides/overview.md'
 import install from '~/guides/install-browser.md'
 import installAndroid from '~/guides/install-android.md'
 import installIos from '~/guides/install-ios.md'
+import secondDevice from '~/guides/second-device.md'
 import syncNcBookmarks from '~/guides/sync-nextcloud-bookmarks.md'
 import syncLinkwarden from '~/guides/sync-linkwarden.md'
 import syncKarakeep from '~/guides/sync-karakeep.md'
@@ -81,6 +82,7 @@ export default {
             { id: 'install-browser', title: 'Install in your browser', icon: 'mdi-puzzle-outline', content: install, show: false },
             { id: 'install-android', title: 'Install on Android', brand: 'android', content: installAndroid, show: false },
             { id: 'install-ios', title: 'Install on iOS', brand: 'apple', content: installIos, show: false },
+            { id: 'second-device', title: 'Add another browser or device', icon: 'mdi-devices', content: secondDevice, show: false },
           ],
         },
         {

@@ -9,3 +9,5 @@
 9. Make sure to disable your native browser bookmark sync service, because it is likely incompatible with floccus. (This can cause frequent duplication of bookmarks.)
 
 Note that Karakeep can only sync `http(s):` links, does not keep the order of your bookmarks across syncs and cannot be used with end-to-end encryption.
+
+**Next:** [Set up floccus on your other browsers and devices](/guides#second-device) with the same settings.

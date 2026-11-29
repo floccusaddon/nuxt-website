@@ -7,3 +7,5 @@
 6. Now, you can configure the folder mapping. You can set one local bookmarks folder and one server folder per profile.
    <img src="../screen_nc_folder_mapping.png" />
 7. Make sure to disable your native browser bookmark sync service, because it is likely incompatible with floccus. (This can cause frequent duplication of bookmarks.)
+
+**Next:** [Set up floccus on your other browsers and devices](/guides#second-device) with the same settings.
