@@ -20,3 +20,5 @@ you can also simply signup on their hosted solution at [linkwarden.app](https://
 Similar to Linkwarden, but perhaps a bit more involved is syncing via Nextcloud Bookmarks. Nextcloud is an open source cloud collaboration tool that you can self-host or rent as a service.
 Nextcloud offers a multitude of apps to collaborate and share work over, chief amongst them, the Bookmarks app. If you have a Nextcloud installation available,
 try installing the Bookmarks app and set up floccus to sync with it. 
+
+Not sure which one fits you? See [Which sync method should I choose?](/guides#choose-method) for a comparison.

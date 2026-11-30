@@ -58,6 +58,7 @@ import install from '~/guides/install-browser.md'
 import installAndroid from '~/guides/install-android.md'
 import installIos from '~/guides/install-ios.md'
 import secondDevice from '~/guides/second-device.md'
+import chooseMethod from '~/guides/choose-method.md'
 import syncNcBookmarks from '~/guides/sync-nextcloud-bookmarks.md'
 import syncLinkwarden from '~/guides/sync-linkwarden.md'
 import syncKarakeep from '~/guides/sync-karakeep.md'
@@ -88,6 +89,7 @@ export default {
         {
           title: 'Choose a sync method',
           guides: [
+            { id: 'choose-method', title: 'Which sync method should I choose?', icon: 'mdi-compass-outline', content: chooseMethod, show: false },
             { id: 'sync-nextcloud-bookmarks', title: 'Sync with Nextcloud Bookmarks', brand: 'nextcloud', content: syncNcBookmarks, show: false },
             { id: 'sync-linkwarden', title: 'Sync with Linkwarden', icon: 'mdi-link-variant', color: 'deep-purple', content: syncLinkwarden, show: false },
             { id: 'sync-karakeep', title: 'Sync with Karakeep', brand: 'karakeep', content: syncKarakeep, show: false },
