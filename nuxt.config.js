@@ -1,4 +1,6 @@
-export default {
+import fetchStats from './utils/fetchStats'
+
+export default async () => ({
   // Target: https://go.nuxtjs.dev/config-target
   target: 'static',
 
@@ -93,4 +95,9 @@ export default {
 
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
-}
+
+  // Usage numbers for the home page, fetched once per build
+  publicRuntimeConfig: {
+    stats: await fetchStats(),
+  },
+})

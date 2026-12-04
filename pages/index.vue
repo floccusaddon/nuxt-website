@@ -137,12 +137,31 @@
         <p class="fl-eyebrow">Loved by its users</p>
         <h2 class="fl-h2">What people are saying</h2>
       </div>
+      <div v-if="stats.length" class="stats mt-6">
+        <component
+          :is="st.href ? 'a' : 'div'"
+          v-for="st in stats"
+          :key="st.label"
+          :href="st.href"
+          :target="st.href ? '_blank' : null"
+          :rel="st.href ? 'noopener' : null"
+          class="stat"
+        >
+          <v-icon color="primary" small>{{ st.icon }}</v-icon>
+          <strong>{{ st.value }}</strong>
+          <span>{{ st.label }}</span>
+        </component>
+      </div>
       <div class="fl-grid fl-grid-3 mt-8">
         <figure v-for="(quote, i) in shownFeedback" :key="i" class="fl-card quote">
           <v-icon color="primary" class="quote-mark">mdi-format-quote-open</v-icon>
           <blockquote>{{ quote }}</blockquote>
         </figure>
       </div>
+      <p class="quote-source">
+        From reviews in the browser add-on stores, the app stores and on
+        Reddit.
+      </p>
       <div class="text-center mt-6">
         <v-btn outlined :to="{ name: 'donate', query: { from: 'site' } }"
           ><v-icon left color="amber darken-1">mdi-star</v-icon>Leave a
@@ -358,6 +377,36 @@ export default {
   computed: {
     shownFeedback() {
       return this.feedback.slice(0, 3)
+    },
+    stats() {
+      const s = this.$config.stats || {}
+      const fmt = (n) => new Intl.NumberFormat('en-US').format(n)
+      const out = []
+      if (s.users) {
+        out.push({
+          icon: 'mdi-account-multiple-outline',
+          value: fmt(Math.floor(s.users / 1000) * 1000) + '+',
+          label: `users on ${s.stores.join(' and ')}`,
+        })
+      }
+      if (s.rating) {
+        out.push({
+          icon: 'mdi-star',
+          value: s.rating.toFixed(1) + ' / 5',
+          label: `from ${fmt(s.ratingCount)} ratings in the ${
+            s.stores.length > 1 ? 'Chrome and Firefox stores' : `${s.stores[0]} store`
+          }`,
+        })
+      }
+      if (s.githubStars) {
+        out.push({
+          icon: 'mdi-github',
+          value: fmt(s.githubStars),
+          label: 'stars on GitHub',
+          href: 'https://github.com/floccusaddon/floccus',
+        })
+      }
+      return out
     },
   },
   mounted() {
@@ -609,6 +658,38 @@ export default {
   font-size: 0.9rem;
   color: var(--fl-muted);
   max-width: 760px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--fl-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fl-muted);
+  text-decoration: none;
+}
+
+.stat strong {
+  color: var(--fl-ink);
+}
+
+a.stat:hover {
+  border-color: #cfdcec;
+}
+
+.quote-source {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--fl-muted);
 }
 
 .quote {
