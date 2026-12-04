@@ -1,23 +1,40 @@
-Instead of syncing a local bookmarks folder, Floccus can optionally sync your open browser tabs.
+Instead of a bookmarks folder, floccus can sync your open browser tabs. This lets you continue where you left off on another device, or get your tabs back after a crash.
 
-1. Create a new profile with the sync method of your choice
-2. In the profile settings, select Tabs instead of a local folder to sync
+## Setting it up
 
-By default, floccus' sync strategy is set to "Always merge local changes with changes from other browsers". This feature is still slightly experimental as it sometimes causes tabs to duplicate. Changing the strategy may alleviate these issues, as shown below.
+1. Create a new profile with the sync method of your choice, as described in its guide.
+2. When floccus asks which bookmarks folder to sync, choose **Browser tabs** instead of a folder.
+3. Choose when floccus should sync and which [sync strategy](/guides#strategies) to use. See the recommended setups below.
+4. Do the same on your other browsers, with the same server settings.
 
-## Auto-push
+## What gets synced
 
-You can enable Auto-sync but set sync strategy to "Always upload local changes and undo changes from other browsers". This will automatically push your currently open tabs to the server. Whenever you need the tabs on a different browser, or after a crash, you can click "Pull down once" to get the tabs back.
+- Each browser window is synced as a folder, and each tab as a bookmark in it.
+- Tab groups (since floccus v5.6) are synced as folders inside the window's folder, in browsers that support tab groups. Browsers without tab groups put those tabs directly in the window.
+- Private (incognito) windows are never synced.
+- Firefox can't open some kinds of links in a tab, e.g. `about:`, `file:`, `data:` and `chrome:` links. Floccus leaves such tabs out in Firefox.
 
-## Manual up- and download
+## Recommended setups
 
-Auto-push can sometimes cause surprises when you have it enabled on multiple devices or when an empty session is pushed after a browser crash, overriding the previously stored session. This is why you can also turn off auto-sync and push and pull your tabs manually, i.e. when you want to switch to a different device upload your open tabs once on device A and download once on device B – et voila, all your tabs are now on the new device.
+### Merge (default)
+
+All devices merge their open tabs. Opening or closing a tab on one device opens or closes it on the others as well. This works best if you only use one device at a time.
+
+### Back up one device's tabs
+
+On the device whose tabs you want to keep, set the sync strategy to "Always upload local changes and undo changes from other browsers". Floccus then keeps the open tabs of this device on the server. When you need them on a different device, or after a crash, choose "Pull down once" from the profile's dropdown in the floccus panel on that device.
+
+Be careful when you use this on more than one device: each one overwrites the tabs that the others uploaded. If a browser starts with an empty window after a crash, it may also upload that empty window and overwrite your saved tabs, so it's a good idea to disable change-based synchronization for this profile.
+
+### Move your tabs by hand
+
+Disable change-based synchronization and the sync interval for the profile, so floccus only syncs when you tell it to. When you want to switch devices, choose "Push up once" on the device you're leaving and "Pull down once" on the device you're switching to. All your tabs are now on the new device.
 
 ## Mixing tabs and bookmarks
 
-You can use a subpath on your server to manage tabs, while syncing the root path to your browser bookmarks. This will make available your tabs as bookmarks as well.
+You can sync your tabs to a folder on the server, and sync the whole server, including that folder, with your browser bookmarks in a second profile. Your synced tabs then also show up as bookmarks.
 
-Note however, that, depending on which server you use, this can cause issues. Some of these are:
+This has some downsides:
 
-- Sites that you open without explicitly bookmarking them will automatically appear as bookmarked after some seconds, because the tabs are synced to your bookmarks automatically. This may not be ideal, because you don't know if the site is actually bookmarked or just in your synced tabs.
-- Nextcloud Bookmarks will show sites that you have in your tabs but that are also bookmarked as duplicates
+- Every page you open appears as a bookmark after the next sync, so you can't tell which pages you actually bookmarked.
+- With Nextcloud Bookmarks, pages that are both open in a tab and bookmarked show up as duplicates.
