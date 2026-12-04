@@ -45,7 +45,7 @@ If the local folder already contains many bookmarks that aren't on the server (o
 - start over with an empty local folder, or
 - if you are sure you want to merge both sets of bookmarks, temporarily disable the failsafe in the profile settings, sync, and enable it again.
 
-See the [FAQ](/faq) for more on the failsafe.
+See the [FAQ](/faq#failsafe) for more on the failsafe.
 
 ### If you want one device to win
 

@@ -33,7 +33,7 @@ All methods work with the browser extension as well as the floccus app for Andro
 - **File-based methods** (WebDAV, S3, Google Drive, Dropbox, Git) store all your bookmarks in a single file, in XBEL format (WebDAV, S3 and Git can also use HTML). You can't browse it as nicely, but it supports every kind of link, and all of them except Git can be end-to-end encrypted.
 - **Google Drive** login doesn't work in some browsers, e.g. Ungoogled Chromium. Use a different method there.
 - **Karakeep** doesn't keep the order of your bookmarks, so they may be re-sorted after syncing.
-- **Credentials:** Google Drive and Dropbox use a login that never reveals your password to floccus. For the other methods, it's best to use a dedicated access token or app password where possible. See the [FAQ](/faq) for details.
+- **Credentials:** Google Drive and Dropbox use a login that never reveals your password to floccus. For the other methods, it's best to use a dedicated access token or app password where possible. See the [FAQ](/faq#credentials) for details.
 
 ## Can I change my mind later?
 
