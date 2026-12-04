@@ -4,7 +4,7 @@ Sync your bookmarks with [Karakeep](https://karakeep.app), an open source bookma
 
 ## Before you start
 
-Create an **API key** for floccus in the Karakeep settings. Floccus can't log in with your account password.
+Create an **API key** for floccus in the Karakeep settings. Floccus can't log in with your account password. If your Karakeep version supports API key scopes, you don’t need “Full access”: choose “Limited scopes”, set “Bookmarks” and “Lists” to “Read/write” and leave everything else at “None”.
 
 ## Setting up the profile
 
