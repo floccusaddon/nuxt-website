@@ -111,7 +111,7 @@
         </div>
       </div>
       <div class="fl-page fl-footer-bottom">
-        © {{ new Date().getFullYear() }} floccus · Created by
+        © 2016 - {{ new Date().getFullYear() }} floccus · Created by
         <a href="https://marcelklehr.de/">Marcel Klehr</a>
       </div>
     </footer>
