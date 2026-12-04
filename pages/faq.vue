@@ -232,21 +232,15 @@ The file may also be incomplete, e.g. because you shut down your computer while 
             "I get the following error: 'Failsafe: The current sync run would delete x% of your local/remote links in this profile.'",
           answer: `The error means that floccus' failsafe has kicked in, which prevents floccus from unintended deletion of too much data (or unintended duplication). By default, floccus refuses to delete more than 20% of your links or to add more than 20% to your links count in one go. This may happen because somehow the file on your server got emptied or you deleted a lot of bookmarks (or tabs) in one go on the current or a different device.
 
-If the local bookmarks in the current browser are correct, You can
+First, decide which side has the correct set of bookmarks: this browser or the server. Make a backup of your bookmarks before you continue.
 
-1. Go to the settings for your floccus profile
-2. Disable the failsafe
-3. Set the sync strategy to "Always upload local changes and undo changes from other browsers".
-4. Click "Save"
-5. Then click sync in the floccus overview panel. This will push the state of your bookmarks on that browser to the server, after that normal sync should succeed again without the failsafe kicking in. That means you can Enable the failsafe again now and set sync strategy back to merge.
+1. Go to the settings of the profile, disable the failsafe and click "Save".
+2. In the floccus panel, open the dropdown of the profile and choose:
+   - **"Push up once"** if the bookmarks in this browser are correct. This replaces the bookmarks on the server with the ones in this browser.
+   - **"Pull down once"** if the bookmarks on the server are correct. This replaces the bookmarks in this browser with the ones on the server.
+3. Once the sync has finished, enable the failsafe again in the profile settings.
 
-If, on the other hand, the state on the server is the correct version of your set of bookmarks, you can
-
-1. Go to the settings for your floccus profile
-2. Disable the failsafe
-3. Set the sync strategy to "Always undo local changes and download changes from other browsers".
-4. Click "Save"
-5. Then click sync in the floccus overview panel. This will force the current state of the server onto your browser, after that normal sync should succeed again without the failsafe kicking in. That means you can Enable the failsafe again now and set sync strategy back to merge.
+Your sync strategy stays unchanged, and normal syncs should succeed again without the failsafe kicking in. See the guide on [choosing a sync strategy](/guides#strategies) for more on "Push up once" and "Pull down once".
 `,
         },
       ].map((faq) => ({ ...faq, show: false })),
