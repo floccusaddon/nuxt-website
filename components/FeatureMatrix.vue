@@ -78,8 +78,8 @@ export default {
         { name: 'WebDAV', storage: 'XBEL, HTML', since: 'v3.0.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
         { name: 'S3 bucket', storage: 'XBEL, HTML', since: 'v5.13.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
         { name: 'Git over HTTPS', storage: 'XBEL, HTML', since: 'v5.1.0', values: ['y', 'y', 'y', 'y', 'y', 'n', 'y', 'y'] },
-        { name: 'Google Drive', storage: 'XBEL, HTML', since: 'v4.6.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
-        { name: 'Dropbox', storage: 'XBEL, HTML', since: 'v5.9.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
+        { name: 'Google Drive', storage: 'XBEL', since: 'v4.6.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
+        { name: 'Dropbox', storage: 'XBEL', since: 'v5.9.0', values: ['y', 'y', 'y', 'y', 'y', 'o', 'y', 'y'] },
         { name: 'OneDrive', storage: '', since: null, values: ['', '', '', '', '', '', '', ''] },
       ],
     }

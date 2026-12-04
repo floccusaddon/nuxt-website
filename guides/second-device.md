@@ -15,7 +15,7 @@ On the new device, install floccus ([browser](/guides#install-browser), [Android
 | Karakeep | Karakeep URL, account and list |
 | WebDAV | WebDAV URL, bookmarks file path, file format and passphrase |
 | S3 | Endpoint, region, bucket, bookmarks file path, file format and passphrase |
-| Google Drive, Dropbox | Account, bookmarks file name, file format and passphrase |
+| Google Drive, Dropbox | Account, bookmarks file name and passphrase |
 | Git | Repository URL, branch, bookmarks file path and file format |
 
 If you set an encryption passphrase on your first device, enter exactly the same passphrase. Leaving it empty or entering a different one leads to E030 or E034 errors.

@@ -30,7 +30,7 @@ All methods work with the browser extension as well as the floccus app for Andro
 ## Things to keep in mind
 
 - **App-based methods** (Nextcloud Bookmarks, Linkwarden, Karakeep) store each bookmark individually in the app. You can browse, search and edit them from any web browser, but they can't be end-to-end encrypted.
-- **File-based methods** (WebDAV, S3, Google Drive, Dropbox, Git) store all your bookmarks in a single file, in XBEL or HTML format. You can't browse it as nicely, but you can encrypt it and it supports every kind of link.
+- **File-based methods** (WebDAV, S3, Google Drive, Dropbox, Git) store all your bookmarks in a single file, in XBEL format (WebDAV, S3 and Git can also use HTML). You can't browse it as nicely, but it supports every kind of link, and all of them except Git can be end-to-end encrypted.
 - **Google Drive** login doesn't work in some browsers, e.g. Ungoogled Chromium. Use a different method there.
 - **Karakeep** doesn't keep the order of your bookmarks, so they may be re-sorted after syncing.
 - **Credentials:** Google Drive and Dropbox use a login that never reveals your password to floccus. For the other methods, it's best to use a dedicated access token or app password where possible. See the [FAQ](/faq) for details.
