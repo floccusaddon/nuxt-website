@@ -93,6 +93,20 @@ In the meantime you can use the [floccus Android app](/download), or the WebLibr
           answer: `Floccus offers multiple sync methods. Only the WebDAV, S3, Google Drive and Dropbox options allow setting an encryption password to sync with end-to-end encryption. Syncing via Nextcloud Bookmarks, Linkwarden, Karakeep or Git is not possible in end-to-end encrypted fashion with floccus.`,
         },
         {
+          question: 'How does the end-to-end encryption work?',
+          answer: `When you set a passphrase in a profile that syncs via WebDAV, S3, Google Drive or Dropbox, floccus encrypts the whole bookmarks file on your device before uploading it, and decrypts it on your device after downloading it. Your passphrase is never sent to the server.
+
+**What is encrypted:** The entire contents of the bookmarks file: all titles, URLs and the folder structure.
+
+**What is not encrypted:** The server can still see the name and path of the bookmarks file, its size and when it was changed. While syncing, floccus also creates a lock file next to it (e.g. \`bookmarks.xbel.lock\`), which contains no bookmark data.
+
+**How it works:** Floccus uses AES-256 in GCM mode, via the Web Crypto API built into your browser. The key is derived from your passphrase with PBKDF2 (SHA-256, 250,000 iterations). Every time the file is uploaded, floccus generates a new random salt and initialization vector. The encrypted file is stored as JSON containing the ciphertext and the salt.
+
+**Choosing a passphrase:** The encryption is only as strong as your passphrase, so choose a long one that you don't use anywhere else. Use exactly the same passphrase on all your devices. Floccus stores the passphrase in the profile settings on each device, and it is included when you export your profiles, so keep exported profile files safe.
+
+**If you lose your passphrase:** Nobody can decrypt the file on the server without it, not even the floccus developers. Your bookmarks are still in the browsers you synced, though. Set a new passphrase on all your devices, delete the bookmarks file on the server, and sync on the device with the most up-to-date bookmarks to upload them again. Make a backup of your bookmarks before you do this.`,
+        },
+        {
           question: 'Does floccus support bookmarks tags in Firefox?',
           answer:
             'Unfortunately not, Mozilla has not yet added an API for interacting with native tags. However, floccus will not touch your tags.',
