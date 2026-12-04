@@ -15,7 +15,7 @@
             syncing solution for everyone.
           </p>
           <p>
-            This work on floccus is fuelled by a
+            This work on floccus is not financed by Nextcloud and is instead fuelled by a
             <strong>voluntary subscription model</strong>: Floccus is free for
             everyone, and roughly 2% of the people that use it decide to help
             support its development financially. If you find floccus useful and
