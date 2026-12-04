@@ -1,0 +1,1 @@
+__NUXT_JSONP__("manifest.js", {routes:["\u002F","\u002Fdownload","\u002Ffaq","\u002Fguides","\u002Funinstall","\u002Fsupport","\u002Fprivacy","\u002Fdonate","\u002Flicense"]})
