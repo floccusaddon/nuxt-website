@@ -107,14 +107,16 @@ In the meantime you can use the [floccus Android app](/download), or the WebLibr
         {
           question: 'How are browser-internal URLs treated?',
           answer:
-            'Browser-internal URLs like `chrome://` URLs are only synced with WebDAV, S3, Google Drive, Dropbox or Git and only with chrome-based browsers.',
+            'Browser-internal URLs like `chrome://`, `edge://` and `about:` URLs, as well as links to extension pages (`chrome-extension://` and `moz-extension://`), are only synced with WebDAV, S3, Google Drive, Dropbox or Git. With all other sync methods they are ignored and left alone.\n' +
+            '\n' +
+            'These links usually only work in the browser family they belong to, so e.g. `chrome://` links are only useful between Chromium-based browsers. Since v5.14, `edge://` links are synced as `chrome://` links, so they work between Edge and other Chromium-based browsers.',
         },
         {
           question: 'How are non-HTTP URLs treated?',
           answer:
             'Nextcloud Bookmarks currently only supports `http(s):`, `ftp:` and `javascript:` links, URLs with any other schemes are ignored and left alone, when syncing via Nextcloud Bookmarks.\n' +
             '\n' +
-            'When syncing via WebDAV, S3, Google Drive, Dropbox or Git, `http(s):`, `ftp:`, `data:`, `file:`, `javascript:`, browser-internal links (e.g. `chrome:`, `edge:`, `about:`) and, since v5.14, custom protocol links registered by websites or extensions (`web+…:` and `ext+…:`) are supported.' +
+            'When syncing via WebDAV, S3, Google Drive, Dropbox or Git, `http(s):`, `ftp:`, `data:`, `file:`, `javascript:`, browser-internal links (e.g. `chrome:`, `edge:`, `about:`, `chrome-extension:`, `moz-extension:`) and, since v5.14, custom protocol links registered by websites or extensions (`web+…:` and `ext+…:`, e.g. the `ext+container:` links of Firefox Multi-Account Containers) are supported.' +
             '\n\n' +
             'When syncing via Linkwarden, only `http(s):`, `ftp:` and `javascript:` links are supported. When syncing via Karakeep, only `http(s):` links are supported.',
         },
