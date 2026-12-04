@@ -114,9 +114,22 @@ In the meantime you can use the [floccus Android app](/download), or the WebLibr
           answer:
             'Nextcloud Bookmarks currently only supports `http(s):`, `ftp:` and `javascript:` links, URLs with any other schemes are ignored and left alone, when syncing via Nextcloud Bookmarks.\n' +
             '\n' +
-            'When syncing via WebDAV, S3, Google Drive, Dropbox or Git, `http(s):`, `ftp:`, `data:`, `file:`, `javascript:` and browser-internal links (e.g. `chrome:`, `edge:`, `about:`) are supported.' +
+            'When syncing via WebDAV, S3, Google Drive, Dropbox or Git, `http(s):`, `ftp:`, `data:`, `file:`, `javascript:`, browser-internal links (e.g. `chrome:`, `edge:`, `about:`) and, since v5.14, custom protocol links registered by websites or extensions (`web+…:` and `ext+…:`) are supported.' +
             '\n\n' +
             'When syncing via Linkwarden, only `http(s):`, `ftp:` and `javascript:` links are supported. When syncing via Karakeep, only `http(s):` links are supported.',
+        },
+        {
+          question:
+            "Floccus says 'N bookmarks were left out of the last sync'. How do I find out which ones?",
+          answer: `These bookmarks have URLs that your sync method does not support (see "How are non-HTTP URLs treated?" above for which URLs each sync method accepts). Floccus leaves them alone: they stay in your browser, but are not synced to the server.
+
+To see which bookmarks were left out:
+
+1. Open the settings of the profile and go to the "Dangerous actions" section.
+2. Under "Download logs", click "Full logs". Don't use "Redacted logs": they replace bookmark titles and URLs with hashes, so you won't be able to tell which bookmarks are affected.
+3. Open the downloaded file in a text editor and search for \`does not accept\`. You will find a line like \`Ignoring 3 local bookmarks the server does not accept:\`, followed by a list with the \`id\`, \`title\` and \`url\` of each bookmark that was left out.
+
+The log only keeps the most recent entries, so trigger a sync first if you can't find the line. If a lot of bookmarks were left out, the list may be cut off at the end, marked with "more characters truncated". If you want these bookmarks to be synced, you can either switch to a sync method that supports their URLs, e.g. WebDAV, S3, Google Drive, Dropbox or Git, or change their URLs to a supported format.`,
         },
         {
           question:
