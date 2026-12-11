@@ -3,7 +3,7 @@
 // Note: these are only applied in production builds (treeShake is enabled
 // there), so `nuxt dev` may look slightly different from `nuxt generate`.
 
-$body-font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+$body-font-family: 'Inter Variable', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
 $heading-font-family: $body-font-family;
 
 $border-radius-root: 10px;

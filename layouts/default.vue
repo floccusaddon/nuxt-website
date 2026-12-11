@@ -200,6 +200,7 @@ export default {
           links: [
             { title: 'Privacy policy', to: '/privacy' },
             { title: 'License', to: '/license' },
+            { title: 'Legal notice', to: '/imprint' },
           ],
         },
       ],

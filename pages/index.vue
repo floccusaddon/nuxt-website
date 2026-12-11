@@ -178,7 +178,7 @@
           <span>Latest from <strong>@floccus</strong> on Mastodon</span>
         </div>
         <!-- eslint-disable-next-line vue/no-v-html -->
-        <div v-if="posts.length" class="news-body fl-prose" v-html="posts[0]" />
+        <div v-if="post" class="news-body fl-prose" v-html="post.html" />
         <p v-else class="news-body">
           Follow along for release notes and news.
         </p>
@@ -254,7 +254,8 @@ export default {
   name: 'IndexPage',
   data() {
     return {
-      posts: [],
+      // Fetched at build time, see utils/fetchMastodon.js
+      post: process.env.mastodonPost || null,
       // Deterministic on the server, shuffled on the client after mount
       feedback: FEEDBACK,
       highlights: [
@@ -411,21 +412,6 @@ export default {
   },
   mounted() {
     this.feedback = [...FEEDBACK].sort(() => Math.random() - 0.5)
-    this.loadPosts()
-  },
-  methods: {
-    async loadPosts() {
-      try {
-        const res = await fetch('https://fosstodon.org/@floccus.rss')
-        const text = await res.text()
-        const doc = new DOMParser().parseFromString(text, 'application/xml')
-        this.posts = [
-          ...doc.querySelectorAll('rss channel item description'),
-        ].map((node) => node.textContent)
-      } catch (e) {
-        // Keep the fallback text
-      }
-    },
   },
 }
 </script>

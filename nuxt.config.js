@@ -1,5 +1,6 @@
 import fetchStats from './utils/fetchStats'
 import fetchChangelog from './utils/fetchChangelog'
+import fetchMastodon from './utils/fetchMastodon'
 
 export default async () => ({
   // Target: https://go.nuxtjs.dev/config-target
@@ -47,7 +48,13 @@ export default async () => ({
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
-  css: ['~/assets/main.css'],
+  // The font and the icon font are bundled with the site, so visitors'
+  // browsers don't contact a font CDN (see defaultAssets below).
+  css: [
+    '@fontsource-variable/inter/wght.css',
+    '@mdi/font/css/materialdesignicons.css',
+    '~/assets/main.css',
+  ],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [],
@@ -80,9 +87,10 @@ export default async () => ({
   // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify
   vuetify: {
     customVariables: ['~/assets/variables.scss'],
-    defaultAssets: {
-      font: { family: 'Inter' },
-      icons: 'mdi',
+    // Don't load the font and icons from Google Fonts and jsDelivr
+    defaultAssets: false,
+    icons: {
+      iconfont: 'mdi',
     },
     theme: {
       dark: false,
@@ -97,10 +105,12 @@ export default async () => ({
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
 
-  // Recent releases for the "What's new" page, fetched once per build. Unlike
-  // runtime config, this is only bundled into the pages that use it.
+  // Recent releases for the "What's new" page and the latest Mastodon post for
+  // the home page, fetched once per build. Unlike runtime config, these are
+  // only bundled into the pages that use them.
   env: {
     changelog: await fetchChangelog(),
+    mastodonPost: await fetchMastodon(),
   },
 
   // Usage numbers for the home page, fetched once per build

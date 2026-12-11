@@ -127,3 +127,20 @@ a.fl-card:hover,
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Legal texts: privacy policy, legal notice */
+.fl-legal h2 {
+  margin: 32px 0 12px;
+}
+
+.fl-legal h3 {
+  margin: 24px 0 8px;
+}
+
+.fl-legal ul {
+  margin-bottom: 16px;
+}
+
+.fl-legal li {
+  margin-bottom: 6px;
+}
