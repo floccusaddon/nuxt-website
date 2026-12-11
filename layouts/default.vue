@@ -174,6 +174,7 @@ export default {
             { title: 'Guides', to: { name: 'guides' } },
             { title: 'FAQ', to: { name: 'faq' } },
             { title: 'Support', to: { name: 'support' } },
+            { title: "What's new", to: { name: 'whats-new' } },
           ],
         },
         {

@@ -1,4 +1,5 @@
 import fetchStats from './utils/fetchStats'
+import fetchChangelog from './utils/fetchChangelog'
 
 export default async () => ({
   // Target: https://go.nuxtjs.dev/config-target
@@ -95,6 +96,12 @@ export default async () => ({
 
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
+
+  // Recent releases for the "What's new" page, fetched once per build. Unlike
+  // runtime config, this is only bundled into the pages that use it.
+  env: {
+    changelog: await fetchChangelog(),
+  },
 
   // Usage numbers for the home page, fetched once per build
   publicRuntimeConfig: {
