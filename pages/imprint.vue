@@ -18,7 +18,10 @@
         </p>
 
         <h2>Contact</h2>
-        <p>E-mail: <a href="mailto:mklehr@gmx.net">mklehr@gmx.net</a></p>
+        <p>
+          E-mail: <a href="mailto:mklehr@gmx.net">mklehr@gmx.net</a><br />
+          Phone: <a href="tel:+4915755049809">+49 1575 5049809</a>
+        </p>
 
         <h2>Responsible for the content</h2>
         <p>
