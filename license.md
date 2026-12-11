@@ -1,5 +1,5 @@
 Floccus  
-Copyright (c) 2016-2021 by Marcel Klehr <mklehr@gmx.net>
+Copyright (c) 2016-2026 by Marcel Klehr <mklehr@gmx.net>
 
 Mozilla Public License, version 2.0
 
