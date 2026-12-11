@@ -104,7 +104,7 @@ const GROUPS = [
     id: 'bookmarks-links',
     title: 'Bookmarks and links',
     icon: 'mdi-bookmark-outline',
-    faqs: ['non-http-urls', 'browser-internal-urls', 'ignored-bookmarks', 'firefox-tags', 'firefox-separators', 'missing-toplevel-folders'],
+    faqs: ['backup-bookmarks', 'non-http-urls', 'browser-internal-urls', 'ignored-bookmarks', 'firefox-tags', 'firefox-separators', 'missing-toplevel-folders'],
   },
   {
     id: 'sync-behavior',
@@ -199,6 +199,21 @@ In the meantime you can use the [floccus Android app](/download), or the WebLibr
             'Browser-internal URLs like `chrome://`, `edge://` and `about:` URLs, as well as links to extension pages (`chrome-extension://` and `moz-extension://`), are only synced with WebDAV, S3, Google Drive, Dropbox or Git. With all other sync methods they are ignored and left alone.\n' +
             '\n' +
             'These links usually only work in the browser family they belong to, so e.g. `chrome://` links are only useful between Chromium-based browsers. Since v5.14, `edge://` links are synced as `chrome://` links, so they work between Edge and other Chromium-based browsers.',
+        },
+        {
+          id: 'backup-bookmarks',
+          question: 'How can I back up my bookmarks?',
+          answer: `Floccus keeps a full copy of your bookmarks on every synced device, so you don't lose them if you lose access to your server. It's still a good idea to export a backup now and then, e.g. before changing your sync settings or triggering a sync from scratch.
+
+**In the floccus Android and iOS app:** Open the profile, tap the menu (⋮) in the top right and choose "Options". Under "Mobile settings", tap "Export Bookmarks". The app saves the bookmarks of this profile as an HTML file and opens the share dialog, where you can save the file to your device or a cloud drive, or send it somewhere else. Repeat this for each profile. You can import the HTML file into any major browser.
+
+Note that "Import/Export Profiles" in the app menu only exports your profile settings, not your bookmarks.
+
+**In your desktop browser:** Use the browser's own export feature, which saves all your bookmarks as an HTML file:
+
+- [Google Chrome](https://support.google.com/chrome/answer/96816) (see "Move or export bookmarks to another browser"; this works the same in other Chromium-based browsers)
+- [Mozilla Firefox](https://support.mozilla.org/kb/export-firefox-bookmarks-to-backup-or-transfer)
+- Microsoft Edge: Open the favorites with Ctrl+Shift+O, click the "More options" button (…) and choose "Export favorites".`,
         },
         {
           id: 'non-http-urls',
