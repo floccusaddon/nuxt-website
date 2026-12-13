@@ -209,6 +209,10 @@ In the meantime you can use the [floccus Android app](/download), or the WebLibr
 
 Note that "Import/Export Profiles" in the app menu only exports your profile settings, not your bookmarks.
 
+**Importing a backup into the app again:** Open the profile and navigate to the folder that the bookmarks should end up in. Tap the plus button in the bottom right, then the import button (the arrow icon next to the buttons for adding a bookmark or a folder). In the "Import bookmarks" dialog, tap "Import bookmarks" and pick the HTML file. This also works with HTML files exported from a desktop browser.
+
+The imported bookmarks and folders are added to the current folder; nothing is replaced or removed. Bookmarks that are already in the profile are not skipped, so importing a backup into a profile that still has its bookmarks will give you duplicates. The imported bookmarks are uploaded to the server with the next sync.
+
 **In your desktop browser:** Use the browser's own export feature, which saves all your bookmarks as an HTML file:
 
 - [Google Chrome](https://support.google.com/chrome/answer/96816) (see "Move or export bookmarks to another browser"; this works the same in other Chromium-based browsers)
