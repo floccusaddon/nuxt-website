@@ -69,6 +69,7 @@ import syncS3 from '~/guides/sync-s3.md'
 import syncGit from '~/guides/sync-git.md'
 import strategies from '~/guides/strategies.md'
 import tabs from '~/guides/tabs.md'
+import tabStash from '~/guides/tab-stash.md'
 import importexport from '~/guides/importexport.md'
 
 export default {
@@ -105,6 +106,7 @@ export default {
           guides: [
             { id: 'strategies', title: 'Choose a sync strategy', icon: 'mdi-swap-horizontal', content: strategies, show: false },
             { id: 'tabs', title: 'Sync tabs', icon: 'mdi-tab', content: tabs, show: false },
+            { id: 'tab-stash', title: 'Synced tab session management with Tab Stash', icon: 'mdi-archive-arrow-down-outline', content: tabStash, show: false },
             { id: 'import-export', title: 'Import and export profiles', icon: 'mdi-file-swap-outline', content: importexport, show: false },
           ],
         },
