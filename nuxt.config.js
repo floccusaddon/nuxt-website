@@ -43,7 +43,7 @@ export default async () => ({
       { rel: 'me', href: 'https://fosstodon.org/@floccus' }
     ],
     script: [
-      { src: 'https://plausible.io/js/script.outbound-links.js' }
+      { src: 'https://plausible.io/js/script.manual.outbound-links.js' }
     ]
   },
 
@@ -57,7 +57,7 @@ export default async () => ({
   ],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-  plugins: [],
+  plugins: ['~/plugins/plausible.client.js'],
 
   // Auto import components: https://go.nuxtjs.dev/config-components
   components: true,
