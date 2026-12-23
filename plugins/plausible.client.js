@@ -2,14 +2,18 @@
 // (script.manual.outbound-links.js, see nuxt.config.js).
 //
 // Plausible drops query strings from page URLs, except UTM and ref
-// parameters. The extension opens /uninstall?version=x.y.z, so on that page
-// the version is sent as the custom property "version". All other pages are
-// tracked like the automatic script would: once per path.
+// parameters, and custom properties need a paid Business plan. The extension
+// opens /uninstall?version=x.y.z, so that page view is sent with
+// utm_campaign=uninstall and utm_content=x.y.z instead: the Campaign and
+// Content tabs of the Sources report then count uninstalls per version. All
+// pages are tracked like the automatic script would: once per path.
 
-function pageProps(path, query) {
-  if (path !== '/uninstall') return null
+function trackedSearch(path, search) {
+  if (path !== '/uninstall') return search
+  const query = new URLSearchParams(search)
   const version = String(query.get('version') || '')
-  return /^\d+\.\d+\.\d+$/.test(version) ? { version } : null
+  if (!/^\d+\.\d+\.\d+$/.test(version)) return search
+  return `?utm_campaign=uninstall&utm_content=${version}`
 }
 
 export default ({ app }) => {
@@ -26,10 +30,9 @@ export default ({ app }) => {
     // Like the automatic script, ignore query and hash changes on a page.
     if (path === lastPath) return
     lastPath = path
-    const options = { u: `${window.location.origin}${path}${search}` }
-    const props = pageProps(path, new URLSearchParams(search))
-    if (props) options.props = props
-    window.plausible('pageview', options)
+    window.plausible('pageview', {
+      u: `${window.location.origin}${path}${trackedSearch(path, search)}`,
+    })
   }
 
   track(window.location.pathname, window.location.search)
