@@ -1,1 +1,0 @@
-window.__NUXT__=(function(a){return {staticAssetsBase:"\u002F_nuxt\u002Fstatic\u002F1798807944",layout:"default",error:a,serverRendered:true,routePath:"\u002Fsupport",config:{stats:{stores:["Chrome","Firefox"],users:79675,ratingCount:620,rating:4.598918548387097,githubStars:8884},_app:{basePath:"\u002F",assetsPath:"\u002F_nuxt\u002F",cdnURL:a}}}}(null));
